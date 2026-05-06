@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IFS — Private Brief for América Móvil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: #000;
+  color: #f0f0f0;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── TOKENS ── */
+:root {
+  --mint: #7ee8c2;
+  --mint-dim: rgba(126,232,194,0.08);
+  --white: #f0f0f0;
+  --grey: #555;
+  --mid: #999;
+  --surface: #0c0c0c;
+  --border: #1e1e1e;
+  --border2: #2a2a2a;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.4rem 2.5rem;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 0.7rem;
+  text-decoration: none;
+}
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--grey);
+}
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.d1 { transition-delay: 0.1s; }
+.d2 { transition-delay: 0.2s; }
+.d3 { transition-delay: 0.3s; }
+.d4 { transition-delay: 0.4s; }
+.d5 { transition-delay: 0.5s; }
+
+/* ── SHARED ── */
+.label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--mint);
+}
+.section-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--grey);
+}
+hr.rule {
+  border: none; border-top: 1px solid var(--border);
+  margin: 0;
+}
+
+/* ════════════════════════════════════════
+   HERO
+════════════════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  padding: 140px 2.5rem 100px;
+  max-width: 1100px; margin: 0 auto;
+}
+.hero-for {
+  margin-bottom: 2.5rem;
+}
+.hero-for .label { display: inline; }
+h1.greeting {
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  font-weight: 800; letter-spacing: -0.04em; line-height: 1;
+  color: var(--white); margin-bottom: 2.5rem;
+}
+.hero-body {
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  font-weight: 300; line-height: 1.6;
+  color: #888; max-width: 820px; margin-bottom: 4rem;
+}
+.hero-body strong { color: var(--white); font-weight: 500; }
+
+.priorities-label { margin-bottom: 1.5rem; }
+.priorities-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0; border: 1px solid var(--border);
+}
+.priority-item {
+  padding: 1.8rem 2rem; border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.priority-item:nth-child(even) { border-right: none; }
+.priority-item:nth-child(3),
+.priority-item:nth-child(4) { border-bottom: none; }
+.priority-item:hover { background: #080808; }
+.priority-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem; color: var(--mint);
+  letter-spacing: 0.1em; margin-bottom: 0.5rem;
+}
+.priority-title {
+  font-size: 1rem; font-weight: 600; color: var(--white);
+  margin-bottom: 0.4rem; letter-spacing: -0.01em;
+}
+.priority-desc { font-size: 0.82rem; color: var(--mid); line-height: 1.55; }
+
+/* ════════════════════════════════════════
+   VISION + FOOTPRINT
+════════════════════════════════════════ */
+#footprint {
+  border-top: 1px solid var(--border);
+  padding: 100px 2.5rem;
+  max-width: 1100px; margin: 0 auto;
+}
+.vision-text {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-weight: 300; color: #888; line-height: 1.65;
+  max-width: 820px; margin-bottom: 5rem;
+}
+.vision-text strong { color: var(--white); font-weight: 500; }
+.footprint-label { margin-bottom: 3rem; }
+.stats-row {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 0; border-top: 1px solid var(--border);
+}
+.stat-block {
+  padding: 3rem 0 3rem;
+  border-right: 1px solid var(--border);
+  padding-right: 3rem; margin-right: 3rem;
+}
+.stat-block:last-child { border-right: none; padding-right: 0; margin-right: 0; }
+.stat-big {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 700; letter-spacing: -0.04em;
+  color: var(--white); line-height: 1; margin-bottom: 0.5rem;
+}
+.stat-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--grey);
+}
+
+/* ════════════════════════════════════════
+   IMAGE BANNER
+════════════════════════════════════════ */
+.img-banner {
+  position: relative; overflow: hidden;
+  height: 520px;
+  margin: 0 2rem;
+  border-radius: 4px;
+}
+.img-banner img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(0.35);
+  display: block;
+}
+.img-banner-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 100%);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 3.5rem 4rem;
+}
+.img-banner-overlay .label { margin-bottom: 1.2rem; }
+.img-banner-quote {
+  font-size: clamp(1.3rem, 3vw, 2.2rem);
+  font-weight: 300; color: var(--white); line-height: 1.35;
+  max-width: 700px; letter-spacing: -0.02em;
+}
+
+/* ════════════════════════════════════════
+   SCALE GRID
+════════════════════════════════════════ */
+#scale {
+  padding: 0;
+}
+.scale-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-left: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+}
+.scale-cell {
+  padding: 3rem 3.5rem;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.scale-cell:hover { background: #060606; }
+.scale-num {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 700; letter-spacing: -0.04em;
+  color: var(--mint); line-height: 1; margin-bottom: 0.6rem;
+}
+.scale-desc { font-size: 0.82rem; color: var(--mid); line-height: 1.5; }
+
+/* ════════════════════════════════════════
+   INDUSTRIAL AI
+════════════════════════════════════════ */
+#ai-category {
+  padding: 100px 2.5rem;
+  max-width: 1100px; margin: 0 auto;
+  border-top: 1px solid var(--border);
+}
+.ai-section-label { margin-bottom: 3.5rem; }
+.bullet-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
+.bullet-item {
+  display: flex; gap: 1.5rem; align-items: flex-start;
+  padding: 2rem 0; border-bottom: 1px solid var(--border);
+}
+.bullet-item:first-child { padding-top: 0; }
+.bullet-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #7c6ee0; flex-shrink: 0; margin-top: 0.55rem;
+}
+.bullet-text {
+  font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+  font-weight: 400; color: var(--white); line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+.bullet-text strong { font-weight: 600; }
+
+/* ════════════════════════════════════════
+   TELECOMS
+════════════════════════════════════════ */
+#telecoms {
+  border-top: 1px solid var(--border);
+}
+.telecoms-header {
+  padding: 100px 2.5rem 60px;
+  max-width: 1100px; margin: 0 auto;
+}
+.telecoms-header .section-num { margin-bottom: 1.5rem; }
+.section-headline {
+  font-size: clamp(1.8rem, 4vw, 3.5rem);
+  font-weight: 700; letter-spacing: -0.03em; line-height: 1.1;
+  color: var(--white); margin-bottom: 1.5rem;
+}
+.section-body {
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+  font-weight: 300; color: #888; line-height: 1.65;
+  max-width: 720px;
+}
+
+.telecoms-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+.telecoms-cell {
+  padding: 2.5rem 2.5rem;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.telecoms-cell:hover { background: #060606; }
+.cell-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem; color: var(--mint); letter-spacing: 0.15em;
+  margin-bottom: 0.8rem;
+}
+.cell-title {
+  font-size: 1rem; font-weight: 600; color: var(--white);
+  margin-bottom: 0.5rem; letter-spacing: -0.01em;
+}
+.cell-body { font-size: 0.82rem; color: var(--mid); line-height: 1.55; }
+
+/* operator table */
+.operators-section {
+  padding: 60px 2.5rem 80px;
+  max-width: 1100px; margin: 0 auto;
+}
+.operators-label { margin-bottom: 2rem; }
+.operator-rows { border-top: 1px solid var(--border); }
+.operator-row {
+  display: grid; grid-template-columns: 200px 1fr;
+  gap: 2rem; padding: 1.6rem 0;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+.operator-row:hover { background: #060606; padding-left: 0.5rem; }
+.op-name { font-size: 0.9rem; font-weight: 600; color: var(--white); }
+.op-region {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.52rem; color: var(--mint); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-top: 0.2rem;
+}
+.op-desc { font-size: 0.82rem; color: var(--mid); line-height: 1.5; }
+
+.outcomes-row {
+  padding: 3rem 2.5rem;
+  max-width: 1100px; margin: 0 auto;
+  display: flex; gap: 2rem; flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+}
+.outcome-chip {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 0.8rem; font-weight: 500; color: var(--mint);
+}
+.outcome-chip::before {
+  content: ''; display: block;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--mint); flex-shrink: 0;
+}
+
+/* ════════════════════════════════════════
+   IMAGE 2 (FIELD)
+════════════════════════════════════════ */
+.img-banner-2 {
+  position: relative; overflow: hidden;
+  height: 440px;
+  margin: 0 2rem;
+  border-radius: 4px;
+}
+.img-banner-2 img {
+  width: 100%; height: 100%; object-fit: cover;
+  object-position: center 30%;
+  filter: brightness(0.3);
+}
+.img-banner-2-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.1) 100%);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 3.5rem 4rem;
+}
+.img-banner-2-overlay .label { margin-bottom: 1rem; }
+.img-banner-2-overlay .img-banner-quote {
+  font-size: clamp(1.1rem, 2.5vw, 1.9rem);
+}
+
+/* ════════════════════════════════════════
+   NEXUS BLACK RESOLVE
+════════════════════════════════════════ */
+#resolve {
+  border-top: 1px solid var(--border);
+  padding: 100px 2.5rem;
+  max-width: 1100px; margin: 0 auto;
+}
+.resolve-intro {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; margin-bottom: 5rem; align-items: start;
+}
+.resolve-lhs .section-num { margin-bottom: 1.5rem; }
+.resolve-rhs {
+  font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+  font-weight: 300; color: #888; line-height: 1.65;
+  padding-top: 2.5rem;
+}
+.resolve-rhs strong { color: var(--white); font-weight: 500; }
+
+.resolve-features {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+.resolve-feat {
+  padding: 2.5rem;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.feat-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem; color: var(--grey); letter-spacing: 0.15em;
+  margin-bottom: 1.2rem;
+}
+.feat-title {
+  font-size: 1rem; font-weight: 600; color: var(--white);
+  margin-bottom: 0.6rem; letter-spacing: -0.01em;
+}
+.feat-body { font-size: 0.82rem; color: var(--mid); line-height: 1.6; }
+
+.resolve-results {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-left: 1px solid var(--border);
+  margin-top: 4rem;
+}
+.result-block {
+  padding: 2.5rem;
+  border-right: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+}
+.result-block:last-child { border-right: none; }
+.result-big {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700; letter-spacing: -0.04em;
+  color: var(--mint); line-height: 1; margin-bottom: 0.5rem;
+}
+.result-label { font-size: 0.78rem; color: var(--mid); line-height: 1.4; }
+
+/* ════════════════════════════════════════
+   ALIGNMENT
+════════════════════════════════════════ */
+#alignment {
+  border-top: 1px solid var(--border);
+}
+.alignment-header {
+  padding: 100px 2.5rem 60px;
+  max-width: 1100px; margin: 0 auto;
+}
+.alignment-header .section-num { margin-bottom: 1.5rem; }
+.alignment-rows {
+  border-top: 1px solid var(--border);
+  max-width: 1100px; margin: 0 auto;
+}
+.alignment-row {
+  display: grid; grid-template-columns: 280px 1fr;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+.alignment-row:hover { background: #060606; }
+.align-left {
+  padding: 2.5rem 2.5rem;
+  border-right: 1px solid var(--border);
+}
+.align-pillar {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem; color: var(--mint); letter-spacing: 0.12em;
+  text-transform: uppercase; margin-bottom: 0.4rem;
+}
+.align-initiative {
+  font-size: 0.9rem; font-weight: 600; color: var(--white);
+}
+.align-right {
+  padding: 2.5rem 3rem;
+  font-size: 0.85rem; color: var(--mid); line-height: 1.6;
+}
+.align-right strong { color: var(--white); }
+
+.alignment-quote-block {
+  padding: 4rem 2.5rem;
+  max-width: 1100px; margin: 0 auto;
+}
+.alignment-quote-block blockquote {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-weight: 300; color: #888; line-height: 1.6;
+  border-left: 2px solid var(--mint);
+  padding-left: 2rem; font-style: italic;
+}
+.alignment-quote-block blockquote strong { color: var(--white); font-style: normal; font-weight: 500; }
+.alignment-quote-block cite {
+  display: block; margin-top: 0.8rem; padding-left: 2rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem; letter-spacing: 0.15em; color: var(--grey);
+  text-transform: uppercase; font-style: normal;
+}
+
+/* ════════════════════════════════════════
+   CTA
+════════════════════════════════════════ */
+#cta {
+  border-top: 1px solid var(--border);
+  padding: 100px 2.5rem;
+  max-width: 1100px; margin: 0 auto;
+}
+#cta .section-num { margin-bottom: 1.5rem; }
+.cta-headline {
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 700; letter-spacing: -0.04em; line-height: 1.05;
+  color: var(--white); margin-bottom: 1.5rem;
+}
+.cta-subtext {
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+  font-weight: 300; color: #888; line-height: 1.65;
+  max-width: 640px; margin-bottom: 4rem;
+}
+.cta-options {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+.cta-option {
+  padding: 2.5rem;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.cta-option:hover { background: #060606; }
+.cta-opt-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem; color: var(--grey); letter-spacing: 0.15em;
+  margin-bottom: 1rem;
+}
+.cta-opt-title {
+  font-size: 0.95rem; font-weight: 600; color: var(--white);
+  margin-bottom: 0.5rem; letter-spacing: -0.01em;
+}
+.cta-opt-body { font-size: 0.8rem; color: var(--mid); line-height: 1.55; }
+
+/* ════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════ */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2.5rem 2.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-brand { display: flex; align-items: center; gap: 0.6rem; }
+.footer-links { display: flex; gap: 2rem; }
+.footer-links a {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--grey); text-decoration: none; transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--mint); }
+.footer-copy {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem; letter-spacing: 0.08em;
+  color: var(--grey);
+}
+
+/* ── MOBILE ── */
+@media (max-width: 860px) {
+  .priorities-grid { grid-template-columns: 1fr; }
+  .priority-item:nth-child(even) { border-right: 1px solid var(--border); }
+  .priority-item:nth-child(3) { border-bottom: 1px solid var(--border); }
+  .stats-row { grid-template-columns: 1fr; gap: 0; }
+  .stat-block { border-right: none; border-bottom: 1px solid var(--border); padding: 2rem 0; margin-right: 0; padding-right: 0; }
+  .scale-inner { grid-template-columns: 1fr; }
+  .telecoms-grid { grid-template-columns: 1fr; }
+  .resolve-intro { grid-template-columns: 1fr; gap: 1.5rem; }
+  .resolve-features { grid-template-columns: 1fr; }
+  .resolve-results { grid-template-columns: 1fr; }
+  .cta-options { grid-template-columns: 1fr; }
+  .alignment-row { grid-template-columns: 1fr; }
+  .align-left { border-right: none; border-bottom: 1px solid var(--border); }
+  .img-banner, .img-banner-2 { margin: 0; height: 320px; border-radius: 0; }
+  .img-banner-overlay, .img-banner-2-overlay { padding: 2rem; }
+  nav { padding: 1rem 1.5rem; }
+  #hero, #footprint, #ai-category, #resolve, #cta { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .telecoms-header, .operators-section, .outcomes-row, .alignment-header, .alignment-rows, .alignment-quote-block { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .operator-row { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 72" height="28" fill="white" aria-label="IFS.ai" style="display:block">
+      <text y="58" font-family="'Inter',system-ui,sans-serif" font-size="68" letter-spacing="-2">
+        <tspan font-weight="800">IFS</tspan><tspan font-weight="300" letter-spacing="-1">.ai</tspan>
+      </text>
+    </svg>
+  </a>
+  <span class="nav-badge">Private Brief</span>
+</nav>
+
+<!-- ════════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-for reveal">
+    <span class="label">Prepared for Grupo Carso &nbsp;·&nbsp; América Móvil &nbsp;·&nbsp; CLARO</span>
+  </div>
+
+  <h1 class="greeting reveal d1">América Móvil <span style="font-weight:200;opacity:0.5">×</span> IFS.ai</h1>
+
+  <p class="hero-body reveal d2">
+    It was a privilege to share a few minutes with you. América Móvil's 2025 plan makes the operating question clear — and it is the one IFS is built for: <strong>how do you run a physical estate of that scale at world-class first-time-fix, uptime and cost?</strong>
+  </p>
+
+  <div class="priorities-label label reveal d3">CLARO's stated 2025 strategic priorities</div>
+
+  <div class="priorities-grid reveal d4">
+    <div class="priority-item">
+      <div class="priority-num">01</div>
+      <div class="priority-title">5G &amp; FTTH harvest</div>
+      <div class="priority-desc">Convert three years of intensive network capex into ARPU, retention and enterprise revenue across 100+ cities.</div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-num">02</div>
+      <div class="priority-title">Network modernisation at scale</div>
+      <div class="priority-desc">Operate 410M+ accesses, 116,000 cell sites, 1.4M km of fiber, 41 data centers and the Star One satellite fleet.</div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-num">03</div>
+      <div class="priority-title">Sitios Latinoamérica &amp; asset-light model</div>
+      <div class="priority-desc">Run the passive tower layer as a separate, asset-managed business while Telcel/Claro own the active network.</div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-num">04</div>
+      <div class="priority-title">AI, cloud &amp; enterprise services</div>
+      <div class="priority-desc">Pivot from connectivity to digital services for B2B — the next growth pillar across the group.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ════════════════════════════════════════
+     FOOTPRINT & GROWTH
+════════════════════════════════════════ -->
+<section id="footprint">
+  <p class="vision-text reveal">
+    <strong>The world's leading Industrial AI platform</strong> — empowering customers to dynamically manage mission-critical assets, workflows, people and services in a responsible way. Trusted by the operators, manufacturers, and defence primes that keep the global economy running.
+  </p>
+
+  <div class="footprint-label section-num reveal d1">01.&nbsp;&nbsp;Footprint &amp; Growth</div>
+
+  <div class="stats-row">
+    <div class="stat-block reveal d2">
+      <div class="stat-big">6,000+</div>
+      <div class="stat-tag">Enterprise customers</div>
+    </div>
+    <div class="stat-block reveal d3">
+      <div class="stat-big">90+</div>
+      <div class="stat-tag">Countries</div>
+    </div>
+    <div class="stat-block reveal d4">
+      <div class="stat-big">87%</div>
+      <div class="stat-tag">Customer satisfaction score</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     IMAGE BANNER 1 — DATA CENTRE
+════════════════════════════════════════ -->
+<div class="img-banner reveal">
+  <img
+    src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1600&q=80&auto=format&fit=crop"
+    alt="Data centre server corridor"
+    loading="lazy"
+  >
+  <div class="img-banner-overlay">
+    <span class="label">The physical economy runs on IFS</span>
+    <p class="img-banner-quote">
+      From data centres to distillery floors, our customers operate the assets the world cannot afford to fail.
+    </p>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     SCALE GRID
+════════════════════════════════════════ -->
+<section id="scale">
+  <div class="scale-inner">
+    <div class="scale-cell reveal">
+      <div class="scale-num">1bn+</div>
+      <div class="scale-desc">people connect every day on phone networks maintained by IFS.ai</div>
+    </div>
+    <div class="scale-cell reveal d1">
+      <div class="scale-num">9bn sq ft</div>
+      <div class="scale-desc">of construction projects globally are managed by IFS.ai</div>
+    </div>
+    <div class="scale-cell reveal">
+      <div class="scale-num">800m+</div>
+      <div class="scale-desc">passengers travel per year on aircraft maintained by IFS.ai</div>
+    </div>
+    <div class="scale-cell reveal d1">
+      <div class="scale-num">250m</div>
+      <div class="scale-desc">jobs scheduled per year via IFS.ai</div>
+    </div>
+    <div class="scale-cell reveal">
+      <div class="scale-num">200bn</div>
+      <div class="scale-desc">packages a year produced and distributed by manufacturers using IFS.ai</div>
+    </div>
+    <div class="scale-cell reveal d1">
+      <div class="scale-num">105m</div>
+      <div class="scale-desc">US households have utilities powered by IFS.ai</div>
+    </div>
+    <div class="scale-cell reveal">
+      <div class="scale-num">2bn</div>
+      <div class="scale-desc">people use elevators and walkways serviced by IFS.ai</div>
+    </div>
+    <div class="scale-cell reveal d1">
+      <div class="scale-num">8 of 10</div>
+      <div class="scale-desc">of the US's top energy companies use IFS.ai</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     INDUSTRIAL AI CATEGORY
+════════════════════════════════════════ -->
+<section id="ai-category">
+  <div class="ai-section-label section-num reveal">02.&nbsp;&nbsp;Defining the Industrial AI category — not chasing it.</div>
+  <ul class="bullet-list">
+    <li class="bullet-item reveal d1">
+      <span class="bullet-dot"></span>
+      <span class="bullet-text">IFS.ai is an industrial-grade agentic platform: <strong>100+ AI skills, 70+ data integrations, 40+ active enterprise deployments, 4-week time-to-value.</strong></span>
+    </li>
+    <li class="bullet-item reveal d2">
+      <span class="bullet-dot"></span>
+      <span class="bullet-text">200 raw AI capabilities curated down to <strong>13 high-value, productised solutions</strong> — every capability built from real cross-functional industrial use cases.</span>
+    </li>
+    <li class="bullet-item reveal d3">
+      <span class="bullet-dot"></span>
+      <span class="bullet-text">Recognised as a <strong>'Leader'</strong> across Field Service Management, Enterprise Asset Management, Cloud ERP, Connected Worker, CMMS and Asset Investment Planning by Gartner and IDC.</span>
+    </li>
+    <li class="bullet-item reveal d4">
+      <span class="bullet-dot"></span>
+      <span class="bullet-text"><strong>Nexus Black</strong> — the deep-engagement Industrial AI unit co-creating with the world's largest operators. Average TAM per problem space: c.$12bn.</span>
+    </li>
+  </ul>
+</section>
+
+<!-- ════════════════════════════════════════
+     TELECOMS
+════════════════════════════════════════ -->
+<section id="telecoms">
+  <div class="telecoms-header">
+    <div class="section-num reveal">03.&nbsp;&nbsp;Why IFS for Telecoms</div>
+    <h2 class="section-headline reveal d1">Built for the operators who run the world's networks.</h2>
+    <p class="section-body reveal d2">IFS has been powering telecommunications infrastructure operators for over two decades. From 5G rollout management to field technician dispatch, we give telecoms leaders the operational intelligence to deliver on their network promises.</p>
+  </div>
+
+  <div class="telecoms-grid">
+    <div class="telecoms-cell reveal">
+      <div class="cell-num">01</div>
+      <div class="cell-title">5G Deployment Management</div>
+      <div class="cell-body">Coordinate thousands of field technicians across 5G rollout programmes with intelligent scheduling, real-time progress tracking and automated compliance reporting.</div>
+    </div>
+    <div class="telecoms-cell reveal d1">
+      <div class="cell-num">02</div>
+      <div class="cell-title">Asset Lifecycle Management</div>
+      <div class="cell-body">Track, maintain and optimise every network asset from tower equipment to CPE — reducing unplanned downtime and extending infrastructure investment lifecycles.</div>
+    </div>
+    <div class="telecoms-cell reveal">
+      <div class="cell-num">03</div>
+      <div class="cell-title">Workforce &amp; Dispatch Optimisation</div>
+      <div class="cell-body">AI-powered scheduling ensures the right technician, with the right skills and parts, reaches the right site. Proven to deliver a +96% first-time fix rate improvement.</div>
+    </div>
+    <div class="telecoms-cell reveal d1">
+      <div class="cell-num">04</div>
+      <div class="cell-title">Customer Experience Operations</div>
+      <div class="cell-body">Connect field operations to CRM for seamless customer communication, real-time SLA monitoring and satisfaction tracking — improving NPS and reducing churn.</div>
+    </div>
+  </div>
+
+  <div class="operators-section">
+    <div class="operators-label label reveal">Operators who trust IFS</div>
+    <div class="operator-rows">
+      <div class="operator-row reveal">
+        <div><div class="op-name">TDC NET</div><div class="op-region">Denmark</div></div>
+        <div class="op-desc">Denmark's largest telecoms infrastructure provider chose IFS for Field Service Management and Workforce Management — consolidating legacy systems to scale 5G and fibre delivery.</div>
+      </div>
+      <div class="operator-row reveal d1">
+        <div><div class="op-name">Sky (BSkyB)</div><div class="op-region">United Kingdom</div></div>
+        <div class="op-desc">Managing complex supply chain and field operations with IFS — enabling faster service delivery, improved customer satisfaction and end-to-end supply chain visibility.</div>
+      </div>
+      <div class="operator-row reveal d2">
+        <div><div class="op-name">Saudi Telecom Company</div><div class="op-region">Kingdom of Saudi Arabia</div></div>
+        <div class="op-desc">IFS asset and service management deployed across large-scale network infrastructure supporting STC's position as the region's leading connectivity provider.</div>
+      </div>
+      <div class="operator-row reveal d3">
+        <div><div class="op-name">Ericsson</div><div class="op-region">Global</div></div>
+        <div class="op-desc">Using IFS to manage the global rollout of 5G networks — coordinating field resources, assets and project delivery across one of the world's most complex infrastructure programmes.</div>
+      </div>
+      <div class="operator-row reveal d4">
+        <div><div class="op-name">Get (Telia)</div><div class="op-region">Norway</div></div>
+        <div class="op-desc">IFS solutions spanning asset management, optimised scheduling and inventory management across Telia's Norwegian network operations.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="outcomes-row reveal">
+    <div class="outcome-chip">+96% First-time fix rate</div>
+    <div class="outcome-chip">50% Reduction in technician onboarding time</div>
+    <div class="outcome-chip">80–90% Reduction in duplicate fault entries</div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     IMAGE BANNER 2 — FIELD TECHNICIAN
+════════════════════════════════════════ -->
+<div class="img-banner-2 reveal">
+  <img
+    src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1600&q=80&auto=format&fit=crop"
+    alt="Industrial field technician at work"
+    loading="lazy"
+  >
+  <div class="img-banner-2-overlay">
+    <span class="label">Nexus Black Resolve</span>
+    <p class="img-banner-quote">
+      AI that works in the field, not just the boardroom. Results visible from week three of deployment.
+    </p>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     NEXUS BLACK RESOLVE
+════════════════════════════════════════ -->
+<section id="resolve">
+  <div class="resolve-intro">
+    <div class="resolve-lhs">
+      <div class="section-num reveal">04.&nbsp;&nbsp;Nexus Black Resolve</div>
+      <h2 class="section-headline reveal d1">The AI solution built for your field.</h2>
+    </div>
+    <div class="resolve-rhs reveal d2">
+      For a network operator of CLARO's scale — managing millions of subscribers, thousands of field technicians, and billions of dollars of infrastructure across 17 Latin American markets — Resolve addresses the core challenge: <strong>how do you maintain quality of service, reduce mean-time-to-repair, and build workforce resilience as your 5G network scales?</strong>
+      <br><br>
+      The answer is not more people. It is smarter systems that make every technician as effective as your best engineer.
+    </div>
+  </div>
+
+  <div class="resolve-features">
+    <div class="resolve-feat reveal">
+      <div class="feat-num">01</div>
+      <div class="feat-title">Multimodal Fault Diagnosis</div>
+      <div class="feat-body">Technicians snap a photo, record a short video or add a voice note. Resolve processes it like a trained engineer — diagnosing faults across audio, video and sensor data. Designed for the field, where typing is not an option.</div>
+    </div>
+    <div class="resolve-feat reveal d1">
+      <div class="feat-num">02</div>
+      <div class="feat-title">Predictive Maintenance Intelligence</div>
+      <div class="feat-body">Connects to schematics, sensors and systems to identify problems before they cause outages. Demonstrates cascading impacts across the network so teams can prioritise and prevent service degradation before subscribers notice it.</div>
+    </div>
+    <div class="resolve-feat reveal d2">
+      <div class="feat-num">03</div>
+      <div class="feat-title">Embedded Technical Knowledge</div>
+      <div class="feat-body">SOPs, OEM manuals, P&IDs and asset documentation at the point of work — giving every field technician access to expert-level guidance, wherever they are in the network. Works offline.</div>
+    </div>
+  </div>
+
+  <div class="resolve-results">
+    <div class="result-block reveal">
+      <div class="result-big">$10.7M</div>
+      <div class="result-label">Annual savings identified for a single customer site</div>
+    </div>
+    <div class="result-block reveal d1">
+      <div class="result-big">Week 3</div>
+      <div class="result-label">Results visible from deployment — not a pilot, operational impact</div>
+    </div>
+    <div class="result-block reveal d2">
+      <div class="result-big">c.$12bn</div>
+      <div class="result-label">Total addressable market for predictive maintenance in IFS core markets</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     CLARO ALIGNMENT
+════════════════════════════════════════ -->
+<section id="alignment">
+  <div class="alignment-header">
+    <div class="section-num reveal">05.&nbsp;&nbsp;Where IFS meets América Móvil's strategic priorities</div>
+    <h2 class="section-headline reveal d1">Six pillars. Six direct answers.</h2>
+  </div>
+
+  <div class="alignment-rows">
+    <div class="alignment-row reveal">
+      <div class="align-left">
+        <div class="align-pillar">Pillar 01</div>
+        <div class="align-initiative">Operational Excellence</div>
+      </div>
+      <div class="align-right">IFS FSM eliminates duplicated work orders, automates dispatch, and reduces mean-time-to-repair across the field workforce — delivering measurable gains in first-time fix and network availability.</div>
+    </div>
+    <div class="alignment-row reveal d1">
+      <div class="align-left">
+        <div class="align-pillar">Pillar 02</div>
+        <div class="align-initiative">Cost Efficiency</div>
+      </div>
+      <div class="align-right">Predictive maintenance reduces unplanned downtime. AI scheduling eliminates wasted technician journeys. Inventory optimisation cuts overstock — <strong>IFS has demonstrated 20% overstock reduction</strong> for comparable infrastructure operators.</div>
+    </div>
+    <div class="alignment-row reveal d2">
+      <div class="align-left">
+        <div class="align-pillar">Pillar 03</div>
+        <div class="align-initiative">System Consolidation</div>
+      </div>
+      <div class="align-right">IFS is a single composable platform spanning ERP, EAM, FSM and CRM — eliminating legacy system fragmentation and process duplication with one unified operational model.</div>
+    </div>
+    <div class="alignment-row reveal d3">
+      <div class="align-left">
+        <div class="align-pillar">Pillar 04</div>
+        <div class="align-initiative">IT Modernisation</div>
+      </div>
+      <div class="align-right">Cloud-native, API-first architecture with 70+ data integrations — ready to connect to existing BSS/OSS environments without disruption to live operations.</div>
+    </div>
+    <div class="alignment-row reveal d4">
+      <div class="align-left">
+        <div class="align-pillar">Pillar 05</div>
+        <div class="align-initiative">Research &amp; Innovation</div>
+      </div>
+      <div class="align-right">Nexus Black accelerates Industrial AI adoption with proven, co-created use cases — delivering results in weeks, not years. AI ARR has grown 4x year-on-year, with 130 new enterprise customers in H1 2025 alone.</div>
+    </div>
+    <div class="alignment-row reveal d5">
+      <div class="align-left">
+        <div class="align-pillar">Pillar 06</div>
+        <div class="align-initiative">Agile Operating Model</div>
+      </div>
+      <div class="align-right">IFS's agentic digital workers automate operations admin, scheduling and procurement — freeing human teams to focus on high-value work. Deployed in 40+ enterprise customers with <strong>4-week time to value.</strong></div>
+    </div>
+  </div>
+
+  <div class="alignment-quote-block reveal">
+    <blockquote>
+      <strong>"We have always been the first adopters of new technologies in our region."</strong>
+      <br><br>
+      IFS is the technology partner that turns that ambition into operational reality. We have walked this path with telecoms operators across Europe, the Middle East and Asia. We are ready to bring that experience to Latin America's leading connectivity provider.
+    </blockquote>
+    <cite>América Móvil strategic vision — aligned with IFS Industrial AI</cite>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     CTA
+════════════════════════════════════════ -->
+<section id="cta">
+  <div class="section-num reveal">06.&nbsp;&nbsp;Next steps</div>
+  <h2 class="cta-headline reveal d1">Start the conversation.</h2>
+  <p class="cta-subtext reveal d2">We would welcome the opportunity to demonstrate what Industrial AI can do for América Móvil. Three ways to go deeper:</p>
+
+  <div class="cta-options">
+    <div class="cta-option reveal">
+      <div class="cta-opt-num">Option 01</div>
+      <div class="cta-opt-title">Executive Briefing</div>
+      <div class="cta-opt-body">A focused conversation between Mark Moffat and your leadership team on IFS's Industrial AI vision for telecoms and the specific opportunities it creates for América Móvil's network strategy.</div>
+    </div>
+    <div class="cta-option reveal d1">
+      <div class="cta-opt-num">Option 02</div>
+      <div class="cta-opt-title">Telecoms Deep Dive</div>
+      <div class="cta-opt-body">A technical session with IFS's specialist telecoms team covering your specific operational priorities — from 5G deployment management to field workforce optimisation across CLARO markets.</div>
+    </div>
+    <div class="cta-option reveal d2">
+      <div class="cta-opt-num">Option 03</div>
+      <div class="cta-opt-title">Nexus Black Resolve Demo</div>
+      <div class="cta-opt-body">A live demonstration of Resolve in a telecoms field service context — showing exactly how AI-powered fault diagnosis and predictive maintenance would work in CLARO's network operations.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer>
+  <div class="footer-brand">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 168" height="22" fill="white" aria-label="IFS.ai" style="display:block;overflow:visible">
+      <g transform="translate(84,84)">
+        <g fill="none" stroke="white" stroke-width="1.5" opacity="0.75">
+          <ellipse rx="5.5" ry="22" cx="0" cy="-48" transform="rotate(18)"/>
+          <ellipse rx="5.5" ry="22" cx="0" cy="-48" transform="rotate(54)"/>
+          <ellipse rx="5.5" ry="22" cx="0" cy="-48" transform="rotate(90)"/>
+          <ellipse rx="5.5" ry="22" cx="0" cy="-48" transform="rotate(126)"/>
+          <ellipse rx="5.5" ry="22" cx="0" cy="-48" transform="rotate(162)"/>
+          <ellipse rx="5.5" ry="22" cx="0" cy="-48" transform="rotate(198)"/>
+          <ellipse rx="5.5" ry="22" cx="0" cy="-48" transform="rotate(234)"/>
+          <ellipse rx="5.5" ry="22" cx="0" cy="-48" transform="rotate(270)"/>
+          <ellipse rx="5.5" ry="22" cx="0" cy="-48" transform="rotate(306)"/>
+          <ellipse rx="5.5" ry="22" cx="0" cy="-48" transform="rotate(342)"/>
+        </g>
+        <ellipse rx="6.5" ry="19" cx="0" cy="-38"/>
+        <ellipse rx="6.5" ry="19" cx="0" cy="-38" transform="rotate(36)"/>
+        <ellipse rx="6.5" ry="19" cx="0" cy="-38" transform="rotate(72)"/>
+        <ellipse rx="6.5" ry="19" cx="0" cy="-38" transform="rotate(108)"/>
+        <ellipse rx="6.5" ry="19" cx="0" cy="-38" transform="rotate(144)"/>
+        <ellipse rx="6.5" ry="19" cx="0" cy="-38" transform="rotate(180)"/>
+        <ellipse rx="6.5" ry="19" cx="0" cy="-38" transform="rotate(216)"/>
+        <ellipse rx="6.5" ry="19" cx="0" cy="-38" transform="rotate(252)"/>
+        <ellipse rx="6.5" ry="19" cx="0" cy="-38" transform="rotate(288)"/>
+        <ellipse rx="6.5" ry="19" cx="0" cy="-38" transform="rotate(324)"/>
+      </g>
+      <text x="162" y="123" font-family="'Inter',system-ui,sans-serif" font-weight="800" font-size="108" letter-spacing="-3">IFS</text>
+      <text x="347" y="119" font-family="'Inter',system-ui,sans-serif" font-weight="300" font-size="92" letter-spacing="-1">.ai</text>
+    </svg>
+  </div>
+  <div class="footer-links">
+    <a href="https://www.ifs.com" target="_blank">ifs.com</a>
+    <a href="https://www.nexusblack.ai" target="_blank">nexusblack.ai</a>
+    <a href="https://www.ifs.com/industries/telecommunications" target="_blank">IFS Telecoms</a>
+  </div>
+  <span class="footer-copy">© IFS 2026 — Prepared for América Móvil</span>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
